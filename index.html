@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Chai Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">Café Chai Terminal</a>
+  <ul class="nav-links">
+    <li><a href="#workflow">How it works</a></li>
+    <li><a href="#menu-section">Menu</a></li>
+    <li><a href="admin/login.html" class="nav-admin-link">Staff login</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <div class="badge">SGSITS · BPLK Shodh Foundation (made by cijo)</div>
+    <h1 class="hero-title">
+      Café Chai
+      <em>Terminal</em>
+    </h1>
+    <p class="hero-sub">Order smart · Brewed with intention</p>
+    <div class="hero-cta">
+      <a href="#menu-section" class="btn-primary">Order now</a>
+      <a href="#workflow" class="btn-ghost">How it works</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- WORKFLOW 3D -->
+<section id="workflow">
+  <p class="section-label reveal">How it works</p>
+  <h2 class="section-title reveal">From order to <em>your hands</em></h2>
+  <div class="pipeline-3d reveal">
+    <div class="pipeline-track">
+      <div class="stage">
+        <div class="stage-card">
+          <div class="stage-number">01</div>
+          <div class="stage-icon">☕</div>
+          <div class="stage-name">Browse menu</div>
+          <div class="stage-desc">Explore all categories — chai, shakes, maggi, sandwiches, fries &amp; more.</div>
+        </div>
+        <div class="stage-arrow"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg></div>
+      </div>
+      <div class="stage">
+        <div class="stage-card">
+          <div class="stage-number">02</div>
+          <div class="stage-icon">🧾</div>
+          <div class="stage-name">Build your order</div>
+          <div class="stage-desc">Add items, adjust quantities, mix and match freely.</div>
+        </div>
+        <div class="stage-arrow"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg></div>
+      </div>
+      <div class="stage">
+        <div class="stage-card">
+          <div class="stage-number">03</div>
+          <div class="stage-icon">🎫</div>
+          <div class="stage-name">Get your token</div>
+          <div class="stage-desc">A unique token is issued. Show it when your order is called.</div>
+        </div>
+        <div class="stage-arrow"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg></div>
+      </div>
+      <div class="stage">
+        <div class="stage-card">
+          <div class="stage-number">04</div>
+          <div class="stage-icon">🍳</div>
+          <div class="stage-name">Kitchen prepares</div>
+          <div class="stage-desc">Staff accepts your order and prepares it fresh.</div>
+        </div>
+        <div class="stage-arrow"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg></div>
+      </div>
+      <div class="stage">
+        <div class="stage-card">
+          <div class="stage-number">05</div>
+          <div class="stage-icon">✅</div>
+          <div class="stage-name">Collect &amp; enjoy</div>
+          <div class="stage-desc">Your token is called. Collect your order hot and fresh!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU SECTION -->
+<section id="menu-section">
+  <p class="section-label reveal">Full menu</p>
+  <h2 class="section-title reveal">What we <em>serve</em></h2>
+  <div class="menu-layout">
+    <nav class="category-nav" id="catNav"></nav>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-title">Café Chai Terminal</div>
+  <p>Shri Govindram Seksaria Institute of Technology and Science</p>
+</footer>
+
+<!-- Floating cart bar -->
+<div id="cart-bar">
+  <div class="cart-count" id="cartCount">0</div>
+  <span class="cart-summary" id="cartSummary">items</span>
+  <span class="cart-total" id="cartTotalBar">₹0</span>
+  <button class="checkout-btn" onclick="openOrder()">View order</button>
+</div>
+
+<!-- Order panel -->
+<div id="order-panel">
+  <div class="order-sheet">
+    <div class="sheet-title">
+      Your order
+      <button class="close-btn" onclick="closeOrder()">×</button>
+    </div>
+    <div id="orderLines"></div>
+    <div class="order-total-row">
+      <span>Total</span>
+      <span id="orderTotal" style="color:var(--gold)">₹0</span>
+    </div>
+    <input class="name-input" id="customerName" type="text" placeholder="Your name" maxlength="40" required>
+    <input class="name-input" id="customerPhone" type="tel" placeholder="Phone number" maxlength="15" required>
+    <button class="place-btn" id="placeBtn" onclick="placeOrder()">Confirm order</button>
+  </div>
+</div>
+
+<!-- Ticket panel -->
+<div id="ticket-panel">
+  <div class="ticket-card">
+    <div class="ticket-label">Café Chai Terminal</div>
+    <div class="ticket-token-num" id="tToken">#01</div>
+    <div class="ticket-customer" id="tCustomer"></div>
+    <div class="ticket-dashed"></div>
+    <div id="tItems"></div>
+    <div class="ticket-dashed"></div>
+    <div class="ticket-total-line">
+      <span>Total</span>
+      <span id="tTotal"></span>
+    </div>
+    <div class="ticket-status" id="tStatus">Waiting for acceptance...</div>
+    <div class="ticket-thankyou">Thank you! Please wait for your order.</div>
+    <button class="ticket-new-btn" onclick="newOrder()">Place another order</button>
+  </div>
+</div>
+
+<script src="js/menu-data.js?v=phone-required-2"></script>
+<script src="js/config.js?v=phone-required-2"></script>
+<script src="js/storage.js?v=phone-required-2"></script>
+<script src="js/main.js?v=phone-required-2"></script>
+</body>
+</html>

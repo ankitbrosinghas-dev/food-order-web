@@ -1,0 +1,30 @@
+[
+  {
+    "id": "mo6xqkkmu1zi",
+    "token": "01",
+    "customer": "praveen",
+    "phone": "8817387845",
+    "items": [
+      {
+        "name": "Regular Tea",
+        "qty": 1,
+        "price": 10
+      },
+      {
+        "name": "Veg Sandwich",
+        "qty": 1,
+        "price": 60
+      },
+      {
+        "name": "Corn Cheese Maggi",
+        "qty": 1,
+        "price": 70
+      }
+    ],
+    "total": 140,
+    "status": "completed",
+    "createdAt": "2026-04-20T08:30:50.278Z",
+    "updatedAt": "2026-04-20T08:31:48.734Z",
+    "note": ""
+  }
+]
